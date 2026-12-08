@@ -7,6 +7,8 @@ import { ErrorState } from "@/components/ui/error-state";
 import { LoadingRows } from "@/components/ui/loading-rows";
 import { apiErrorKey } from "@/lib/api/errors";
 import { getDeck, type DeckCard, type DeckSummary } from "@/lib/api/decks";
+import { recordRatings } from "@/lib/api/practice";
+import { ratingsBatch } from "@/lib/practice/batch";
 import { readShufflePreference } from "@/lib/practice/preference";
 import { reshuffleRemaining, shuffle } from "@/lib/practice/shuffle";
 import { useT } from "@/lib/i18n";
@@ -44,6 +46,8 @@ export function PracticeView({ deckId }: { deckId: string }) {
   /** Short confirmation after a reshuffle, cleared again so it does not linger. */
   const [notice, setNotice] = useState<string | null>(null);
   const cardRef = useRef<HTMLElement>(null);
+  /** True once this round's ratings have been sent. Cleared when a round starts. */
+  const reported = useRef(false);
 
   const load = useCallback(async () => {
     setStatus("loading");
@@ -60,6 +64,7 @@ export function PracticeView({ deckId }: { deckId: string }) {
       setRatings([]);
       setMissedCards([]);
       setRound(1);
+      reported.current = false;
       setStatus("ready");
     } catch (error) {
       setProblem(t(apiErrorKey(error)));
@@ -90,6 +95,23 @@ export function PracticeView({ deckId }: { deckId: string }) {
     [card],
   );
 
+  /**
+   * The finished round, sent once as a single batch (#29).
+   *
+   * A failure is swallowed on purpose. The counters are a record of practice, and
+   * losing them must never interrupt the practice itself — the student has no idea
+   * the request exists, so there is nothing useful to tell them about it.
+   */
+  useEffect(() => {
+    if (!finished || reported.current) return;
+    reported.current = true;
+
+    const batch = ratingsBatch(cards, ratings);
+    if (batch.length > 0) {
+      void recordRatings(batch).catch(() => {});
+    }
+  }, [finished, cards, ratings]);
+
   /** A second pass over the cards that were missed: the useful half of practice. */
   const repeatMissed = useCallback(() => {
     setCards(readShufflePreference() ? shuffle(missedCards) : [...missedCards]);
@@ -98,6 +120,7 @@ export function PracticeView({ deckId }: { deckId: string }) {
     setRatings([]);
     setMissedCards([]);
     setRound((current) => current + 1);
+    reported.current = false;
     setNotice(null);
   }, [missedCards]);
 
@@ -126,6 +149,7 @@ export function PracticeView({ deckId }: { deckId: string }) {
     setRatings([]);
     setMissedCards([]);
     setRound(1);
+    reported.current = false;
     setNotice(null);
   }, [stored]);
 
