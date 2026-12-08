@@ -57,13 +57,12 @@ export function PromptView() {
   return (
     <div className={styles.page}>
       <header className={styles.head}>
-        <p className="label">{t("nav.step", { step: 1 })}</p>
         <h1>{t("prompt.title")}</h1>
       </header>
 
       <section className={styles.block} aria-labelledby="prompt-label">
         <div className={styles.blockHead}>
-          <h2 id="prompt-label" className="label">
+          <h2 id="prompt-label" className={styles.blockName}>
             {t("prompt.blockLabel")}
           </h2>
           <div
@@ -75,7 +74,7 @@ export function PromptView() {
               <button
                 key={option}
                 type="button"
-                className={`label ${styles.variant}`}
+                className={styles.variant}
                 aria-pressed={option === variant}
                 onClick={() => {
                   setVariant(option);

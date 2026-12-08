@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import practice from "@/app/decks/[id]/practice/practice.module.css";
 import styles from "./specimen.module.css";
 
 export const metadata: Metadata = {
@@ -14,8 +15,9 @@ const SWATCHES = [
   ["--color-line", "borders"],
   ["--color-muted", "secondary text"],
   ["--color-ink", "primary text"],
-  ["--color-accent", "actions, progress"],
-  ["--color-accent-soft", "active step"],
+  ["--color-accent", "a primary action, a link"],
+  ["--color-mark", "the marker: progress, the current step"],
+  ["--color-rule", "the rules printed on a card face"],
   ["--color-good", "knew it"],
   ["--color-bad", "did not know"],
 ];
@@ -34,7 +36,6 @@ export default function DesignPage() {
   return (
     <main className={styles.page}>
       <header className={styles.head}>
-        <p className="label">Design tokens</p>
         <h1>One system, two themes</h1>
         <p className={styles.lede}>
           Every colour, size and radius in the app comes from{" "}
@@ -81,27 +82,41 @@ export default function DesignPage() {
           ))}
         </ul>
         <p className={styles.note}>
-          Display face is Bricolage Grotesque, body is Source Sans 3, and the
-          mono face is IBM Plex Mono for labels, counters and the prompt block
-          the student copies.
+          Two faces. IBM Plex Mono is the voice of a card — terms, headings and
+          counters are typed, the way a catalogue card is. Source Sans 3 is for
+          reading a meaning.
         </p>
       </section>
 
       <section className={styles.section}>
         <h2>Surfaces and actions</h2>
         <div className={styles.demoRow}>
-          <div className={styles.card}>
-            <p className="label">Card surface</p>
-            <p>A deck row, a preview row, a panel.</p>
-          </div>
-          <div className={styles.flash}>
-            <p className="label">Flashcard</p>
-            <p className={styles.term}>Indulgents</p>
-            <p className={styles.hidden}>
-              The meaning stays hidden until asked
+          <div className={styles.panel}>
+            <p>
+              A deck row, a preview row, a panel. Flat, bordered, no shadow — so
+              the card below is the only object on the screen.
             </p>
           </div>
+          {/* The real card, from the practice stylesheet rather than a copy of it
+              here that drifts away from the product. */}
+          <div className={practice.cardStack}>
+            <article className={practice.card}>
+              <h3 className={practice.term}>Indulgents</h3>
+              <div className={practice.meaningArea}>
+                <p className={practice.meaning}>
+                  A letter sold by the church remitting punishment for sin, and
+                  the grievance Luther opened with in 1517.
+                </p>
+              </div>
+            </article>
+          </div>
         </div>
+        <p className={styles.note}>
+          The rule pitch is <code>--leading-ruled</code>, which is also the
+          meaning&rsquo;s line-height, so the words sit on the printed lines
+          rather than floating between them. The shadow is offset rather than
+          blurred, and it is the only one in the app.
+        </p>
         <div className={styles.demoRow}>
           <button type="button" className={styles.primary}>
             Primary action

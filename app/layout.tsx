@@ -1,22 +1,11 @@
 import type { Metadata } from "next";
-import {
-  Bricolage_Grotesque,
-  Source_Sans_3,
-  IBM_Plex_Mono,
-} from "next/font/google";
+import { Source_Sans_3, IBM_Plex_Mono } from "next/font/google";
 import { AppShell } from "@/components/shell/app-shell";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { I18nProvider } from "@/lib/i18n";
 import { translateOnServer } from "@/lib/i18n/metadata";
 import { getLocale } from "@/lib/i18n/server";
 import "./globals.css";
-
-/* Display: a grotesque with enough character to carry a flashcard term on its own. */
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-  variable: "--font-bricolage",
-});
 
 /* Body: humanist sans, holds up at 15px for a definition read quickly. */
 const sourceSans = Source_Sans_3({
@@ -25,10 +14,12 @@ const sourceSans = Source_Sans_3({
   variable: "--font-source-sans",
 });
 
-/* Mono: labels, counters and the prompt block the student copies. */
+/* The voice of a card: terms, headings, counters and the prompt block the student
+   copies. A catalogue card is typed, so this product's display face is a typewriter
+   rather than a grotesque. 600 is here for the one place a term has to shout. */
 const plexMono = IBM_Plex_Mono({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-plex-mono",
 });
@@ -52,7 +43,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${bricolage.variable} ${sourceSans.variable} ${plexMono.variable}`}
+      className={`${sourceSans.variable} ${plexMono.variable}`}
     >
       <body>
         <I18nProvider initialLocale={locale}>

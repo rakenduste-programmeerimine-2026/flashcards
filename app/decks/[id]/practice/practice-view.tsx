@@ -230,7 +230,7 @@ export function PracticeView({ deckId }: { deckId: string }) {
 
     return (
       <div className={styles.done}>
-        <p className="label">{deck?.name}</p>
+        <p className={styles.deckName}>{deck?.name}</p>
         <h1>
           {perfect ? t("practice.done.perfectTitle") : t("practice.done.title")}
         </h1>
@@ -267,7 +267,7 @@ export function PracticeView({ deckId }: { deckId: string }) {
   return (
     <div className={styles.page}>
       <header className={styles.head}>
-        <p className={`label ${styles.deckName}`}>{deck?.name}</p>
+        <p className={styles.deckName}>{deck?.name}</p>
         <p className="label tabular">
           {round > 1 ? (
             <span className={styles.repeatRound}>
@@ -290,19 +290,21 @@ export function PracticeView({ deckId }: { deckId: string }) {
       </div>
 
       <article className={styles.card} ref={cardRef} tabIndex={-1}>
-        <p className={`label ${styles.cardLabel}`}>{t("card.term")}</p>
+        {/* "Term" and "Meaning" used to be printed above each one. On a card you
+            can see which is which, so they are left for screen readers only. */}
+        <span className="sr-only">{t("card.term")}</span>
         <h1 className={styles.term}>{card.term}</h1>
 
         <div className={styles.meaningArea}>
           {revealed ? (
             <>
-              <p className={`label ${styles.cardLabel}`}>{t("card.meaning")}</p>
+              <span className="sr-only">{t("card.meaning")}</span>
               <p className={styles.meaning}>{card.meaning}</p>
             </>
           ) : (
             /* The meaning is not in the document at all until it is asked for.
-               Blurring it would leave it selectable, and a student who can read it
-               through the blur is not practising. */
+               Blurring it would leave it selectable, and a student who can read
+               it through the blur is not practising. */
             <p className={styles.hidden} aria-hidden="true">
               <span className={styles.hiddenLine} />
               <span className={styles.hiddenLine} />

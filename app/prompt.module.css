@@ -28,6 +28,14 @@
   gap: var(--space-3);
 }
 
+/* The block's name. It exists to label the region for a screen reader, so it is
+   set as quietly as a heading can be without disappearing. */
+.blockName {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
 /* Same segmented control as the language switch in the header: one device, two uses. */
 .variants {
   display: inline-flex;
@@ -43,13 +51,14 @@
   border: 0;
   border-radius: var(--radius-pill);
   background: transparent;
+  font-size: var(--text-sm);
   color: var(--color-muted);
 }
 
 .variant[aria-pressed="true"] {
-  background: var(--color-surface);
-  border: 1px solid var(--color-control);
-  color: var(--color-ink);
+  background: var(--color-mark);
+  color: var(--color-on-mark);
+  --color-focus: var(--color-on-mark);
 }
 
 .copy[data-state="copied"] {
@@ -91,24 +100,13 @@
 }
 
 /* The one note left on this screen: the privacy claim, which is the only thing
-   here the reader cannot work out from what is in front of them. A card outline as
-   the marker, so it reads as a remark rather than a list of one. */
+   here the reader cannot work out from what is in front of them. Set off by a rule
+   down its left, the same device the card face is printed with - an outlined box
+   in front of it read as an empty checkbox. */
 .note {
-  position: relative;
   max-width: var(--measure);
-  padding-left: var(--space-5);
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--color-rule);
   color: var(--color-muted);
   font-size: var(--text-sm);
-}
-
-.note::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.45em;
-  width: 0.625rem;
-  height: 0.8125rem;
-  border: 1.5px solid var(--color-accent);
-  border-radius: 2px;
-  opacity: 0.7;
 }

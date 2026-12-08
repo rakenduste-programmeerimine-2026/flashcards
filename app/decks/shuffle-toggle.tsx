@@ -42,7 +42,7 @@ export function ShuffleToggle() {
       <span className={styles.shuffleTrack} aria-hidden="true">
         <span className={styles.shuffleKnob} />
       </span>
-      <span className="label">{t("decks.shuffle")}</span>
+      <span className={styles.shuffleLabel}>{t("decks.shuffle")}</span>
     </button>
   );
 }

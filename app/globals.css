@@ -21,12 +21,14 @@ body {
   line-height: var(--leading-normal);
 }
 
+/* Headings are typed, like the cards. 500 rather than 700: the mono is already
+   emphatic enough at size, and bold mono turns into a wall. */
 h1,
 h2,
 h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 500;
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
   text-wrap: balance;
@@ -48,9 +50,18 @@ p {
   margin: 0;
 }
 
+/* A link is ink and underlined, so it does not depend on colour alone. The marker
+   washes in behind it on hover: the same gesture as marking a word in a book. */
 a {
   color: var(--color-accent);
   text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  background: var(--color-mark);
+  color: var(--color-on-mark);
+  --color-focus: var(--color-on-mark);
 }
 
 img,
@@ -71,21 +82,41 @@ button {
   cursor: pointer;
 }
 
-/* One focus style for the whole app. Never remove it without a replacement. */
+/*
+ * One focus style for the whole app. Never remove it without a replacement.
+ *
+ * The colour comes from --color-focus so that anything sitting on the marker can
+ * override it locally. --color-accent is near-white in dark mode and would be
+ * invisible on yellow; the ink the marker already carries is not. Checked by
+ * `npm run check:contrast`.
+ */
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-focus, var(--color-accent));
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
 
-/* Mono, letter-spaced labels: the one recurring typographic device in this app.
-   Used for step counters, card positions and deck sizes. */
+/*
+ * Counters and positions: a card number, a deck size, a score. Typed and spaced
+ * because it is data read at a glance, not prose.
+ *
+ * This is NOT an eyebrow. It does not go above a heading to announce the section -
+ * that habit is what made every screen look the same, and it is gone.
+ */
 .label {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--color-muted);
+}
+
+/* A form label: the name of a field, read as a word rather than as data. */
+.field-label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink);
 }
 
 /* Text only a screen reader needs: the current step, a loading announcement. */

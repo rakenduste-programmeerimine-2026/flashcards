@@ -212,7 +212,6 @@ function DecksHeader() {
 
   return (
     <header className={styles.head}>
-      <p className="label">{t("nav.step", { step: 3 })}</p>
       <h1>{t("decks.title")}</h1>
     </header>
   );

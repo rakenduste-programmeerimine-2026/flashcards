@@ -55,7 +55,7 @@ export function SignInView({ next }: { next: string }) {
 
       <form className={styles.form} onSubmit={submit} noValidate>
         <div className={styles.field}>
-          <label htmlFor={emailId} className="label">
+          <label htmlFor={emailId} className="field-label">
             {t("auth.email")}
           </label>
           <input
@@ -74,7 +74,7 @@ export function SignInView({ next }: { next: string }) {
         </div>
 
         <div className={styles.field}>
-          <label htmlFor={passwordId} className="label">
+          <label htmlFor={passwordId} className="field-label">
             {t("auth.password")}
           </label>
           <input

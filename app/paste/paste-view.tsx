@@ -106,12 +106,11 @@ export function PasteView() {
   return (
     <div className={styles.page}>
       <header className={styles.head}>
-        <p className="label">{t("nav.step", { step: 2 })}</p>
         <h1>{t("paste.title")}</h1>
       </header>
 
       <div className={styles.field}>
-        <label htmlFor={answerId} className="label">
+        <label htmlFor={answerId} className="field-label">
           {t("paste.label")}
         </label>
         <textarea
@@ -173,7 +172,7 @@ export function PasteView() {
             </div>
 
             <div className={styles.field}>
-              <label htmlFor={nameId} className="label">
+              <label htmlFor={nameId} className="field-label">
                 {t("paste.nameLabel")}
               </label>
               <input

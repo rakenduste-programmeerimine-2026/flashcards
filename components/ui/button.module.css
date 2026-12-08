@@ -27,15 +27,21 @@
   background: var(--color-surface-2);
 }
 
+/* A primary action is a stamp: solid ink, paper-coloured letters. */
 .primary {
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-on-accent);
 }
 
+/* On hover it marks itself. The old rule mixed the accent towards the ink, which
+   became a no-op once the accent was the ink - and the marker is a better answer
+   anyway: the one gesture this product is about is marking something. */
 .primary:hover:not(:disabled) {
-  /* Darken in light mode, lighten in dark: one rule, both themes. */
-  background: color-mix(in srgb, var(--color-accent) 88%, var(--color-ink));
+  background: var(--color-mark);
+  border-color: var(--color-on-mark);
+  color: var(--color-on-mark);
+  --color-focus: var(--color-on-mark);
 }
 
 .good {
