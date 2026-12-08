@@ -5,6 +5,7 @@ import {
   IBM_Plex_Mono,
 } from "next/font/google";
 import { AppShell } from "@/components/shell/app-shell";
+import { getCurrentUser } from "@/lib/auth/current-user";
 import { I18nProvider } from "@/lib/i18n";
 import { translateOnServer } from "@/lib/i18n/metadata";
 import { getLocale } from "@/lib/i18n/server";
@@ -45,7 +46,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const locale = await getLocale();
+  // One round trip for both: the header needs the user on every page.
+  const [locale, user] = await Promise.all([getLocale(), getCurrentUser()]);
 
   return (
     <html
@@ -54,7 +56,7 @@ export default async function RootLayout({
     >
       <body>
         <I18nProvider initialLocale={locale}>
-          <AppShell>{children}</AppShell>
+          <AppShell user={user}>{children}</AppShell>
         </I18nProvider>
       </body>
     </html>
