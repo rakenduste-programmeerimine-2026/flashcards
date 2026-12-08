@@ -15,7 +15,8 @@
 }
 
 .deckName {
-  color: var(--color-ink);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -35,71 +36,112 @@
 .meter i {
   display: block;
   height: 100%;
-  background: var(--color-accent);
+  background: var(--color-mark);
   transition: width 180ms ease-out;
 }
 
 /* --- the card --- */
+/*
+ * The one object the whole product exists for, and the one place in the app that
+ * is allowed to be loud: an index card.
+ *
+ * Paper, a margin rule down the left, ruled lines under the writing, and an offset
+ * shadow. The alignment of the writing to the rules is the whole trick - see
+ * .meaningArea - because rules the text floats between read as stripes rather than
+ * as a card.
+ *
+ * An earlier version also drew two card edges peeking out behind this one. They
+ * were barely legible at the offset that fitted, they pushed outside the layout
+ * box on a narrow screen, and the shadow already says "a sheet of card". Cut.
+ */
 .card {
+  position: relative;
+  z-index: 1;
   width: 100%;
   display: grid;
   gap: var(--space-2);
-  justify-items: center;
-  text-align: center;
-  padding: var(--space-6) var(--space-4);
+  justify-items: start;
+  text-align: left;
+  padding: var(--space-6) var(--space-5) var(--space-6) var(--space-6);
   background: var(--color-surface);
-  border: 1px solid var(--color-line);
-  /* The one radius and the one shadow in the app, on the one object the whole
-     product exists for. */
+  border: 1px solid var(--color-control);
+  /* Card stock is cut, so the corner is nearly square. */
   border-radius: var(--radius-xl);
+  /* Offset and barely blurred: a sheet on a desk, not a floating panel. */
   box-shadow: var(--shadow-card);
 }
 
-.cardLabel {
-  margin-bottom: calc(var(--space-1) * -1);
+/* The margin rule: the vertical line an index card is printed with. */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--space-6) - 0.5rem);
+  width: 1px;
+  background: var(--color-bad);
+  opacity: 0.35;
 }
 
 .term {
   font-size: var(--text-3xl);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
   overflow-wrap: anywhere;
 }
 
+/*
+ * The ruled part of the card: one line drawn at the bottom of a tile exactly
+ * --leading-ruled tall, repeated down.
+ *
+ * The rules live on this box rather than on the whole card face on purpose. The
+ * term above can wrap to two lines, so any fixed offset from the top of the card
+ * would put the writing between the lines half the time. Phase measured from the
+ * box that holds the writing is always correct, whatever the term does.
+ */
 .meaningArea {
   display: grid;
   gap: var(--space-2);
-  justify-items: center;
+  justify-items: start;
   width: 100%;
-  min-height: 5.5rem;
-  align-content: center;
+  min-height: calc(var(--leading-ruled) * 3);
+  align-content: start;
   margin-top: var(--space-3);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-line);
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(100% - 1px),
+    var(--color-rule) calc(100% - 1px)
+  );
+  background-size: 100% var(--leading-ruled);
+  background-repeat: repeat-y;
 }
 
 .meaning {
   font-size: var(--text-md);
+  /* The same pitch as the printed rules, so the words sit on the lines. */
+  line-height: var(--leading-ruled);
   max-width: 34ch;
   overflow-wrap: anywhere;
 }
 
-/* Two bars standing in for text that is not in the document yet. */
+/* Two bars standing in for text that is not in the document yet. They sit on the
+   printed rules like the words they are standing in for. */
 .hidden {
   display: grid;
-  gap: var(--space-2);
+  gap: calc(var(--leading-ruled) - 0.6875rem);
   width: min(100%, 22rem);
 }
 
 .hiddenLine {
   display: block;
   height: 0.6875rem;
-  border-radius: var(--radius-pill);
   background: var(--color-muted);
-  opacity: 0.22;
+  opacity: 0.2;
 }
 
 .hiddenLine:last-child {
   width: 62%;
-  margin-inline: auto;
 }
 
 /* --- actions and counters --- */

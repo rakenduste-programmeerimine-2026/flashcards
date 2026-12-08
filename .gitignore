@@ -42,3 +42,7 @@ next-env.d.ts
 
 # keep the example, which has placeholder values only
 !.env.example
+
+# Scratch output from the Playwright MCP browser tools, and a dev server log.
+.playwright-mcp/
+dev.log

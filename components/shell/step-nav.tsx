@@ -73,11 +73,12 @@ export function StepNav() {
                   <span className="tabular">{index + 1}</span>
                 </span>
                 <span className={styles.stepText}>
-                  <span className={`label ${styles.stepNumber}`}>
+                  {/* The dot already shows the number, so saying "Step 1" beside
+                      it was the same fact twice. A screen reader has no dot, so
+                      it still gets the number and the current state. */}
+                  <span className="sr-only">
                     {t("nav.step", { step: index + 1 })}
-                    {isCurrent ? (
-                      <span className="sr-only">, {t("nav.current")}</span>
-                    ) : null}
+                    {isCurrent ? `, ${t("nav.current")}` : ""}:{" "}
                   </span>
                   <span className={styles.stepName}>{t(step.name)}</span>
                 </span>

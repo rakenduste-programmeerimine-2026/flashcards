@@ -208,9 +208,9 @@ export function EditorView({ deckId }: { deckId: string }) {
   return (
     <div className={styles.page}>
       <header className={styles.head}>
-        <p className="label">{t("editor.title")}</p>
+        <h1>{t("editor.title")}</h1>
         <div className={styles.field}>
-          <label htmlFor={nameId} className="label">
+          <label htmlFor={nameId} className="field-label">
             {t("editor.nameLabel")}
           </label>
           <input
@@ -232,7 +232,7 @@ export function EditorView({ deckId }: { deckId: string }) {
             <p className={`label tabular ${styles.position}`}>{index + 1}</p>
 
             <label className={styles.cell}>
-              <span className="label">{t("editor.termLabel")}</span>
+              <span className="field-label">{t("editor.termLabel")}</span>
               <input
                 className={styles.term}
                 value={card.term}
@@ -244,7 +244,7 @@ export function EditorView({ deckId }: { deckId: string }) {
             </label>
 
             <label className={styles.cell}>
-              <span className="label">{t("editor.meaningLabel")}</span>
+              <span className="field-label">{t("editor.meaningLabel")}</span>
               <textarea
                 className={styles.meaning}
                 value={card.meaning}

@@ -41,10 +41,11 @@
   }
 }
 
-/* The deck that was just saved, so the student sees where it landed. */
+/* The deck that was just saved, so the student sees where it landed. Marked, not
+   merely outlined: marking the thing you just did is what the marker is for. */
 .deck[data-saved] {
-  border-color: var(--color-accent);
-  box-shadow: inset 3px 0 0 0 var(--color-accent);
+  border-color: var(--color-control);
+  box-shadow: inset 4px 0 0 0 var(--color-mark);
 }
 
 .about {
@@ -53,8 +54,12 @@
   min-width: 0;
 }
 
+/* A deck name is typed on its card, like the terms inside it. */
 .name {
+  font-family: var(--font-display);
   font-size: var(--text-lg);
+  font-weight: 500;
+  letter-spacing: var(--tracking-tight);
   overflow-wrap: anywhere;
 }
 
@@ -112,6 +117,10 @@
 }
 
 /* --- shuffle toggle --- */
+.shuffleLabel {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
 .shuffle {
   display: inline-flex;
   align-items: center;
@@ -143,15 +152,15 @@
 }
 
 .shuffle[aria-checked="true"] .shuffleTrack {
-  background: var(--color-accent-soft);
-  border-color: var(--color-accent);
+  background: var(--color-mark);
+  border-color: var(--color-control);
 }
 
 .shuffle[aria-checked="true"] .shuffleKnob {
-  background: var(--color-accent);
+  background: var(--color-on-mark);
   transform: translateX(1rem);
 }
 
-.shuffle[aria-checked="true"] .label {
+.shuffle[aria-checked="true"] .shuffleLabel {
   color: var(--color-ink);
 }

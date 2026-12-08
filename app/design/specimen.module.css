@@ -77,14 +77,24 @@
   gap: var(--space-3);
 }
 
+/* The token column is fixed, so the sample column has to be allowed to shrink
+   below its content width or a long sample pushes the page sideways. minmax(0, 1fr)
+   rather than 1fr is what permits that. */
 .scaleRow {
   display: grid;
-  grid-template-columns: 7.5rem 1fr;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
   gap: var(--space-1) var(--space-4);
   align-items: baseline;
   padding-bottom: var(--space-3);
   border-bottom: 1px solid var(--color-line);
   min-width: 0;
+}
+
+/* A type sample is there to be looked at, not read: breaking a long word is
+   better than a page that scrolls sideways. */
+.scaleRow > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .scaleToken {
@@ -99,7 +109,7 @@
 
 .display {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: var(--tracking-tight);
   line-height: var(--leading-tight);
 }
@@ -112,55 +122,13 @@
   align-items: stretch;
 }
 
-.card {
-  flex: 1 1 15rem;
-  min-width: 0;
-  display: grid;
-  gap: var(--space-2);
-  padding: var(--space-4);
+/* A flat panel: what every block that is not a card looks like now. */
+.panel {
+  flex: 1 1 16rem;
+  padding: var(--space-5);
   background: var(--color-surface);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
-}
-
-.flash {
-  flex: 1 1 18rem;
-  min-width: 0;
-  display: grid;
-  gap: var(--space-3);
-  justify-items: center;
-  text-align: center;
-  padding: var(--space-6) var(--space-4);
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-card);
-}
-
-.term {
-  font-family: var(--font-display);
-  font-size: var(--text-3xl);
-  font-weight: 700;
-  letter-spacing: var(--tracking-tight);
-  line-height: var(--leading-tight);
-}
-
-.hidden {
-  color: var(--color-muted);
-  filter: blur(6px);
-  user-select: none;
-}
-
-/* --- buttons --- */
-.primary,
-.ghost,
-.good,
-.bad {
-  padding: var(--space-3) var(--space-5);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-line);
-  background: var(--color-surface);
-  font-weight: 600;
 }
 
 .primary {
@@ -191,7 +159,7 @@
 .meter i {
   display: block;
   height: 100%;
-  background: var(--color-accent);
+  background: var(--color-mark);
 }
 
 .counts {

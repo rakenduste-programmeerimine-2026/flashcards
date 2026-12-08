@@ -63,7 +63,7 @@
   color: var(--color-accent);
 }
 
-/* The tagline is the first thing to go when the screen is narrow. */
+/* The one place the step you are on is marked rather than merely coloured. */
 .slot {
   margin-left: auto;
   display: flex;
@@ -135,8 +135,8 @@
   position: relative;
 }
 
-/* The rail and its filled portion: progress through the journey, drawn the same
-   way progress through a deck is drawn in practice. */
+/* The rail and its filled portion: progress through the journey, marked the same
+   way progress through a deck is marked in practice. */
 .steps::before,
 .steps::after {
   content: "";
@@ -155,7 +155,7 @@
 .steps::after {
   right: auto;
   width: calc((100% / 3 * 2) * var(--progress));
-  background: var(--color-accent);
+  background: var(--color-mark);
 }
 
 .step {
@@ -195,20 +195,10 @@
   text-align: center;
 }
 
-.stepNumber {
-  display: none;
-}
-
 .stepName {
   font-size: var(--text-sm);
   font-weight: 600;
   overflow-wrap: anywhere;
-}
-
-@media (min-width: 30rem) {
-  .stepNumber {
-    display: block;
-  }
 }
 
 .stepLink[data-state="done"] .dot {
@@ -221,9 +211,14 @@
 }
 
 .stepLink[data-state="current"] .dot {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-on-accent);
+  background: var(--color-mark);
+  border-color: var(--color-on-mark);
+  color: var(--color-on-mark);
+  --color-focus: var(--color-on-mark);
+}
+
+.stepLink[data-state="done"] {
+  color: var(--color-muted);
 }
 
 .stepLink:hover {
