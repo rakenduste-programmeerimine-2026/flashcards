@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Source_Sans_3, IBM_Plex_Mono } from "next/font/google";
 import { AppShell } from "@/components/shell/app-shell";
 import { getCurrentUser } from "@/lib/auth/current-user";
+import { themeAttribute } from "@/lib/theme";
+import { getTheme } from "@/lib/theme/server";
 import { I18nProvider } from "@/lib/i18n";
 import { translateOnServer } from "@/lib/i18n/metadata";
 import { getLocale } from "@/lib/i18n/server";
@@ -37,17 +39,27 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  // One round trip for both: the header needs the user on every page.
-  const [locale, user] = await Promise.all([getLocale(), getCurrentUser()]);
+  // One round trip for all three: the header needs every one of them on every page.
+  const [locale, theme, user] = await Promise.all([
+    getLocale(),
+    getTheme(),
+    getCurrentUser(),
+  ]);
 
   return (
     <html
       lang={locale}
+      /* Written here rather than by a script on load, so the first paint is
+         already the chosen theme. Absent for "system", which is what lets the
+         prefers-color-scheme block in tokens.css decide. */
+      data-theme={themeAttribute(theme) ?? undefined}
       className={`${sourceSans.variable} ${plexMono.variable}`}
     >
       <body>
         <I18nProvider initialLocale={locale}>
-          <AppShell user={user}>{children}</AppShell>
+          <AppShell user={user} theme={theme}>
+            {children}
+          </AppShell>
         </I18nProvider>
       </body>
     </html>
