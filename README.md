@@ -66,9 +66,9 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-Copy `.env.example` to `.env.local` and fill in the Supabase URL and key. Creating the Supabase
-project, applying the migrations and the local stack are in [`docs/DATABASE.md`](docs/DATABASE.md).
-The full step-by-step guide is issue #40 (`docs/SETUP.md`).
+Copy `.env.example` to `.env.local`; it already points at the local Supabase stack. The full
+step-by-step guide, including the local database and the troubleshooting we actually needed, is
+[`docs/SETUP.md`](docs/SETUP.md).
 
 | Script                 | What it does                      |
 | ---------------------- | --------------------------------- |
@@ -80,7 +80,8 @@ The full step-by-step guide is issue #40 (`docs/SETUP.md`).
 | `npm run format`       | Prettier, writes changes          |
 | `npm run format:check` | Prettier, check only              |
 
-Never commit `.env.local`. `.env.example` holds placeholder values only.
+Never commit `.env.local`. `.env.example` holds the local stack's fixed defaults, which are not
+secrets; no hosted key belongs in the repository.
 
 ## Limits
 
@@ -121,6 +122,7 @@ docs/          planning, design and setup documentation
 | [CONTRIBUTING.md](CONTRIBUTING.md)   | Branch names, commit format, one issue one PR, review rules |
 | [docs/BACKLOG.md](docs/BACKLOG.md)   | The Kanban board and the full backlog by cycle and role     |
 | [docs/TIMELINE.md](docs/TIMELINE.md) | The four cycles, the midpoint demo and the deadline         |
+| [docs/SETUP.md](docs/SETUP.md)       | Clone to running app, the scripts and troubleshooting       |
 | [docs/DATABASE.md](docs/DATABASE.md) | Supabase setup, the local stack and schema changes          |
 | [docs/DEPLOY.md](docs/DEPLOY.md)     | The live URL, Vercel settings and how to deploy             |
 
