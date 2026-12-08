@@ -128,5 +128,7 @@ docs/          planning, design and setup documentation
 
 ## Project status
 
-Planning is done: 37 issues across four cycles, each with a role and acceptance criteria.
-Development starts with [#2](../../issues/2).
+Every issue that is code is merged. `main` passes `format:check`, `lint`, `typecheck`, the
+i18n parity check, the contrast check, a production build and 149 unit tests, and the app is
+[deployed](docs/DEPLOY.md). What is left is the user test with the contact, the improvement it
+produces and the submission — see [docs/BACKLOG.md](docs/BACKLOG.md).
