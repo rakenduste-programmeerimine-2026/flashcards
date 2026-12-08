@@ -113,6 +113,8 @@
     "notFound": "That is not there any more.",
     "invalidInput": "The server would not take this. Check the cards and the deck name.",
     "tooLarge": "Too much at once. Split the answer into two decks.",
+    "deckLimit": "You already have {max} decks. Delete one you have finished with, then save again.",
+    "cardLimit": "A deck holds at most {max} cards. Split the answer into two decks.",
     "rateLimited": "Too many tries in a row. Wait a moment and try again.",
     "server": "Something went wrong on the server. Try again.",
     "unknown": "Something went wrong. Try again."

@@ -7,7 +7,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ErrorState } from "@/components/ui/error-state";
 import { LoadingRows } from "@/components/ui/loading-rows";
-import { apiErrorKey } from "@/lib/api/errors";
+import { apiErrorText } from "@/lib/api/errors";
 import { deleteDeck, listDecks, type DeckSummary } from "@/lib/api/decks";
 import { useLocale, useT } from "@/lib/i18n";
 import { ShuffleToggle } from "./shuffle-toggle";
@@ -39,7 +39,7 @@ export function DecksView() {
       setDecks(loaded);
       setStatus("ready");
     } catch (error) {
-      setProblem(t(apiErrorKey(error)));
+      setProblem(apiErrorText(t, error));
       setStatus("failed");
     }
   }, [t]);
@@ -56,7 +56,7 @@ export function DecksView() {
       setDecks((current) => current.filter((deck) => deck.id !== id));
       setConfirming(null);
     } catch (error) {
-      setProblem(t(apiErrorKey(error)));
+      setProblem(apiErrorText(t, error));
     } finally {
       setDeleting(null);
     }

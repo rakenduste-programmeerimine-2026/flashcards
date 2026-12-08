@@ -5,7 +5,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ErrorState } from "@/components/ui/error-state";
 import { LoadingRows } from "@/components/ui/loading-rows";
-import { apiErrorKey } from "@/lib/api/errors";
+import { apiErrorText } from "@/lib/api/errors";
 import { getDeck, type DeckCard, type DeckSummary } from "@/lib/api/decks";
 import { recordRatings } from "@/lib/api/practice";
 import { ratingsBatch } from "@/lib/practice/batch";
@@ -67,7 +67,7 @@ export function PracticeView({ deckId }: { deckId: string }) {
       reported.current = false;
       setStatus("ready");
     } catch (error) {
-      setProblem(t(apiErrorKey(error)));
+      setProblem(apiErrorText(t, error));
       setStatus("failed");
     }
   }, [deckId, t]);

@@ -4,7 +4,7 @@ import { useId, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { signIn } from "@/lib/api/auth";
-import { apiErrorKey } from "@/lib/api/errors";
+import { apiErrorText } from "@/lib/api/errors";
 import { useT } from "@/lib/i18n";
 import styles from "./sign-in.module.css";
 
@@ -41,7 +41,7 @@ export function SignInView({ next }: { next: string }) {
       router.refresh();
       router.replace(result.next);
     } catch (caught) {
-      setError(t(apiErrorKey(caught)));
+      setError(apiErrorText(t, caught));
       setPassword("");
       setPending(false);
     }

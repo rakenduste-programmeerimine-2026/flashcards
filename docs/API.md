@@ -195,6 +195,6 @@ The limit checks for decks and cards belong inside the repository write (see `Li
 in `lib/repositories/types.ts`), so two requests at once cannot both slip under a limit. The
 Supabase adapter has to do the count and the insert in the same transaction.
 
-The frontend already translates `too_large` and `rate_limited`. `deck_limit_reached` and
-`card_limit_reached` have no message in `messages/*.json` yet, so the interface falls back to
-its general error until they are added.
+Every code in the table above has its own message in `messages/*.json`. The frontend calls
+`apiErrorText(t, error)` (`lib/api/errors.ts`), which also fills the ceiling into the message
+from `LIMITS`, so the number a reader is told is the number the server enforces.
