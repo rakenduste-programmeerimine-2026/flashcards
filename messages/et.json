@@ -113,6 +113,8 @@
     "notFound": "Seda enam ei ole.",
     "invalidInput": "Server ei võtnud seda vastu. Kontrolli kaarte ja paki nime.",
     "tooLarge": "Liiga palju korraga. Jaga vastus kaheks pakiks.",
+    "deckLimit": "Sul on juba {max} kaardipakki. Kustuta mõni läbitud pakk ja salvesta uuesti.",
+    "cardLimit": "Ühes pakis on kuni {max} kaarti. Jaga vastus kaheks pakiks.",
     "rateLimited": "Liiga palju katseid järjest. Oota hetk ja proovi uuesti.",
     "server": "Serveris läks midagi valesti. Proovi uuesti.",
     "unknown": "Midagi läks valesti. Proovi uuesti."

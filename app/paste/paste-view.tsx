@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { signInHref } from "@/lib/api/auth";
 import { ApiError } from "@/lib/api/client";
-import { apiErrorKey } from "@/lib/api/errors";
+import { apiErrorText } from "@/lib/api/errors";
 import { createDeck } from "@/lib/api/decks";
 import { saveDraft, takeDraft } from "@/lib/import/draft";
 import { parseAnswer } from "@/lib/import/parse-answer";
@@ -98,7 +98,7 @@ export function PasteView() {
         saveDraft(window.sessionStorage, { answer, name });
         setNeedsSignIn(true);
       }
-      setSaveError(t(apiErrorKey(error)));
+      setSaveError(apiErrorText(t, error));
       setSaving(false);
     }
   }

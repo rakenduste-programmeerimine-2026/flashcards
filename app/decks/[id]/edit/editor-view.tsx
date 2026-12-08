@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useState } from "react";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { ErrorState } from "@/components/ui/error-state";
 import { LoadingRows } from "@/components/ui/loading-rows";
-import { apiErrorKey } from "@/lib/api/errors";
+import { apiErrorText } from "@/lib/api/errors";
 import {
   addCard,
   deleteCard,
@@ -65,7 +65,7 @@ export function EditorView({ deckId }: { deckId: string }) {
       );
       setStatus("ready");
     } catch (error) {
-      setProblem(t(apiErrorKey(error)));
+      setProblem(apiErrorText(t, error));
       setStatus("failed");
     }
   }, [deckId, t]);
@@ -191,7 +191,7 @@ export function EditorView({ deckId }: { deckId: string }) {
       await load();
       setSaved(true);
     } catch (error) {
-      setProblem(t(apiErrorKey(error)));
+      setProblem(apiErrorText(t, error));
     } finally {
       setSaving(false);
     }
