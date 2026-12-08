@@ -39,8 +39,9 @@
 
 .bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2) var(--space-3);
   padding-block: var(--space-3);
 }
 
@@ -92,6 +93,45 @@
 .account:disabled {
   opacity: 0.6;
   cursor: progress;
+}
+
+/* --- theme switch --- */
+/* The same segmented device as the language switch below, because they are the
+   same kind of thing: a short list where the current one should be visible. */
+.themes {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-pill);
+}
+
+.themeOption {
+  display: grid;
+  place-items: center;
+  /* 28px: smaller than a tap target on its own, but these sit inside a group that
+     is comfortably larger, and the three together are 84px wide. */
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-muted);
+}
+
+.themeOption:hover {
+  color: var(--color-ink);
+}
+
+.themeOption[aria-pressed="true"] {
+  background: var(--color-mark);
+  color: var(--color-on-mark);
+  --color-focus: var(--color-on-mark);
+}
+
+.themeIcon {
+  width: 0.9375rem;
+  height: 0.9375rem;
 }
 
 /* --- language switch --- */

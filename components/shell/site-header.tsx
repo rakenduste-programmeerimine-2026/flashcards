@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import type { CurrentUser } from "@/lib/auth/current-user";
+import type { ThemeChoice } from "@/lib/theme";
 import { useT } from "@/lib/i18n";
 import { AccountControl } from "./account-control";
 import { LanguageSwitch } from "./language-switch";
+import { ThemeSwitch } from "./theme-switch";
 import { StepNav } from "./step-nav";
 import styles from "./shell.module.css";
 
@@ -47,7 +49,13 @@ function DeckMark() {
   );
 }
 
-export function SiteHeader({ user }: { user: CurrentUser | null }) {
+export function SiteHeader({
+  user,
+  theme,
+}: {
+  user: CurrentUser | null;
+  theme: ThemeChoice;
+}) {
   const t = useT();
 
   return (
@@ -58,6 +66,7 @@ export function SiteHeader({ user }: { user: CurrentUser | null }) {
           <span>{t("app.name")}</span>
         </Link>
         <div className={styles.slot}>
+          <ThemeSwitch initial={theme} />
           <LanguageSwitch />
           <AccountControl user={user} />
         </div>

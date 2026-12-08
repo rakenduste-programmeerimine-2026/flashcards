@@ -7,6 +7,12 @@
     "et": "Estonian",
     "en": "English"
   },
+  "theme": {
+    "label": "Theme",
+    "system": "Follow the system",
+    "light": "Light",
+    "dark": "Dark"
+  },
   "nav": {
     "aria": "Three steps",
     "skip": "Skip to content",

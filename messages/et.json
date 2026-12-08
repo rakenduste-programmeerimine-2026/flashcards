@@ -7,6 +7,12 @@
     "et": "Eesti keel",
     "en": "Inglise keel"
   },
+  "theme": {
+    "label": "Teema",
+    "system": "Järgi süsteemi",
+    "light": "Hele",
+    "dark": "Tume"
+  },
   "nav": {
     "aria": "Kolm sammu",
     "skip": "Liigu sisu juurde",

@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import type { CurrentUser } from "@/lib/auth/current-user";
+import type { ThemeChoice } from "@/lib/theme";
 import { useT } from "@/lib/i18n";
 import { SiteHeader } from "./site-header";
 import styles from "./shell.module.css";
@@ -13,9 +14,11 @@ import styles from "./shell.module.css";
 export function AppShell({
   children,
   user,
+  theme,
 }: {
   children: ReactNode;
   user: CurrentUser | null;
+  theme: ThemeChoice;
 }) {
   const t = useT();
 
@@ -24,7 +27,7 @@ export function AppShell({
       <a href="#content" className={styles.skip}>
         {t("nav.skip")}
       </a>
-      <SiteHeader user={user} />
+      <SiteHeader user={user} theme={theme} />
       <main id="content" className={styles.main}>
         {children}
       </main>
