@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { CurrentUser } from "@/lib/auth/current-user";
 import { useT } from "@/lib/i18n";
 import { AccountControl } from "./account-control";
 import { LanguageSwitch } from "./language-switch";
@@ -46,7 +47,7 @@ function DeckMark() {
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ user }: { user: CurrentUser | null }) {
   const t = useT();
 
   return (
@@ -59,7 +60,7 @@ export function SiteHeader() {
         <p className={`label ${styles.tagline}`}>{t("app.tagline")}</p>
         <div className={styles.slot}>
           <LanguageSwitch />
-          <AccountControl />
+          <AccountControl user={user} />
         </div>
       </div>
       <StepNav />

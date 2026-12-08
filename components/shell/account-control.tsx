@@ -1,68 +1,47 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  currentUser,
-  signInHref,
-  signOut,
-  type SessionUser,
-} from "@/lib/api/auth";
+import { signInHref, signOut } from "@/lib/api/auth";
+import type { CurrentUser } from "@/lib/auth/current-user";
 import { useT } from "@/lib/i18n";
 import styles from "./shell.module.css";
 
-type State =
-  | { kind: "loading" }
-  | { kind: "signed-out" }
-  | { kind: "signed-in"; user: SessionUser };
-
 /**
- * Sign in or sign out, in the header on every page. The session is read again on
- * every navigation, because signing in happens on another page.
+ * Sign in or sign out, in the header on every page.
+ *
+ * The user arrives from the server with the page (#82), so this component only
+ * renders it: no request of its own, and nothing to wait for before the header is
+ * right. The email goes in `title` rather than on screen - which account is signed
+ * in is worth being able to check, not worth a line of text in the bar.
  */
-export function AccountControl() {
+export function AccountControl({ user }: { user: CurrentUser | null }) {
   const t = useT();
   const router = useRouter();
   const pathname = usePathname();
-  const [state, setState] = useState<State>({ kind: "loading" });
   const [pending, setPending] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    currentUser()
-      .then((user) => {
-        if (!cancelled) {
-          setState(user ? { kind: "signed-in", user } : { kind: "signed-out" });
-        }
-      })
-      // Supabase not answering is not the same as signed out, but the header is the
-      // wrong place to say so. Offer sign-in; the page itself reports the error.
-      .catch(() => {
-        if (!cancelled) setState({ kind: "signed-out" });
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [pathname]);
 
   async function leave() {
     setPending(true);
     try {
       await signOut();
-      setState({ kind: "signed-out" });
       router.push("/");
+      // The header is rendered on the server, so it only changes once the page
+      // has been asked for again with the session cookie gone.
       router.refresh();
     } finally {
       setPending(false);
     }
   }
 
-  if (state.kind === "loading" || pathname === "/sign-in") {
+  // The sign-in page needs neither a link to itself nor a way out of a session
+  // the reader is in the middle of starting.
+  if (pathname === "/sign-in") {
     return null;
   }
 
-  if (state.kind === "signed-out") {
+  if (!user) {
     return (
       <Link href={signInHref(pathname)} className={styles.account}>
         {t("auth.signIn")}
@@ -76,7 +55,7 @@ export function AccountControl() {
       className={styles.account}
       onClick={leave}
       disabled={pending}
-      title={state.user.email ?? undefined}
+      title={user.email ?? undefined}
     >
       {t("auth.signOut")}
     </button>
