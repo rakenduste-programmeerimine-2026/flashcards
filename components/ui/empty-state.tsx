@@ -7,11 +7,9 @@ import styles from "./state.module.css";
  */
 export function EmptyState({
   title,
-  body,
   action,
 }: {
   title: string;
-  body: string;
   action?: ReactNode;
 }) {
   return (
@@ -22,7 +20,6 @@ export function EmptyState({
       </div>
       <div className={styles.copy}>
         <h2 className={styles.title}>{title}</h2>
-        <p className={styles.body}>{body}</p>
         {action ? <div className={styles.actions}>{action}</div> : null}
       </div>
     </div>

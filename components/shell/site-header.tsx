@@ -57,7 +57,6 @@ export function SiteHeader({ user }: { user: CurrentUser | null }) {
           <DeckMark />
           <span>{t("app.name")}</span>
         </Link>
-        <p className={`label ${styles.tagline}`}>{t("app.tagline")}</p>
         <div className={styles.slot}>
           <LanguageSwitch />
           <AccountControl user={user} />

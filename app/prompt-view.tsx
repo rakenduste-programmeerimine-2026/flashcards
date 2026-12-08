@@ -2,14 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ButtonLink, Button } from "@/components/ui/button";
-import { useT, type MessageKey } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
 import styles from "./prompt.module.css";
-
-const NOTES: MessageKey[] = [
-  "prompt.notes.material",
-  "prompt.notes.messy",
-  "prompt.notes.privacy",
-];
 
 type CopyState = "idle" | "copied" | "failed";
 
@@ -65,7 +59,6 @@ export function PromptView() {
       <header className={styles.head}>
         <p className="label">{t("nav.step", { step: 1 })}</p>
         <h1>{t("prompt.title")}</h1>
-        <p className={styles.lede}>{t("prompt.lede")}</p>
       </header>
 
       <section className={styles.block} aria-labelledby="prompt-label">
@@ -113,7 +106,6 @@ export function PromptView() {
         >
           {promptText}
         </pre>
-        <p className={styles.hint}>{t(`prompt.variantHint.${variant}`)}</p>
         {/* One region for both outcomes, so a screen reader hears the result once. */}
         <p
           className={styles.feedback}
@@ -126,19 +118,7 @@ export function PromptView() {
         </p>
       </section>
 
-      <section className={styles.example}>
-        <h2 className="label">{t("prompt.example.label")}</h2>
-        <div className={styles.exampleCard}>
-          <p className={styles.exampleTerm}>{t("prompt.example.term")}</p>
-          <p className={styles.exampleMeaning}>{t("prompt.example.meaning")}</p>
-        </div>
-      </section>
-
-      <ul className={styles.notes}>
-        {NOTES.map((note) => (
-          <li key={note}>{t(note)}</li>
-        ))}
-      </ul>
+      <p className={styles.note}>{t("prompt.note")}</p>
 
       <div>
         <ButtonLink href="/paste" variant="primary">
