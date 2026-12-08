@@ -95,7 +95,6 @@ export function DecksView() {
         <DecksHeader />
         <EmptyState
           title={t("empty.decks.title")}
-          body={t("empty.decks.body")}
           action={
             <ButtonLink href="/paste" variant="primary">
               {t("empty.decks.action")}
@@ -215,7 +214,6 @@ function DecksHeader() {
     <header className={styles.head}>
       <p className="label">{t("nav.step", { step: 3 })}</p>
       <h1>{t("decks.title")}</h1>
-      <p className={styles.lede}>{t("decks.lede")}</p>
     </header>
   );
 }

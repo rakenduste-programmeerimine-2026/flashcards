@@ -1,7 +1,6 @@
 {
   "app": {
-    "name": "Flashcards",
-    "tagline": "An AI answer, turned into a deck you can practise"
+    "name": "Flashcards"
   },
   "language": {
     "label": "Language",
@@ -15,23 +14,19 @@
     "current": "current step",
     "steps": {
       "prompt": {
-        "name": "Prompt",
-        "summary": "Copy the ready-made prompt into your own AI chat"
+        "name": "Prompt"
       },
       "paste": {
-        "name": "Paste",
-        "summary": "Paste the answer and check the cards before saving"
+        "name": "Paste"
       },
       "practise": {
-        "name": "Practise",
-        "summary": "Go through the deck in a random order"
+        "name": "Practise"
       }
     }
   },
   "empty": {
     "decks": {
       "title": "No decks yet",
-      "body": "Your first deck appears once you paste an AI answer in step two. There are no cards to write by hand.",
       "action": "Paste an answer"
     }
   },
@@ -39,50 +34,34 @@
     "loading": "Loading…",
     "error": {
       "title": "That did not work",
-      "body": "The server did not answer. Try again — anything you pasted is still here.",
+      "body": "Anything you pasted is still here.",
       "retry": "Try again"
     }
   },
   "card": {
     "term": "Term",
     "meaning": "Meaning",
-    "hidden": "The meaning stays hidden until you reveal it",
     "count_one": "{count} card",
     "count_other": "{count} cards"
   },
   "prompt": {
-    "title": "Copy this prompt into your AI chat",
-    "lede": "The prompt tells the AI what shape to write the terms in. Paste it into a chat together with your study material, then bring the answer to step two.",
+    "title": "Copy this prompt",
     "blockLabel": "Prompt",
     "copy": "Copy the prompt",
     "copied": "Copied",
     "copyFailed": "The browser refused to copy. The text is selected now — press Ctrl+C or Cmd+C.",
-    "example": {
-      "label": "The answer comes back like this",
-      "term": "Reformation",
-      "meaning": "A 16th-century movement that split the western church."
-    },
-    "notes": {
-      "material": "Paste your study material at the end of the prompt, where it says.",
-      "messy": "You do not have to tidy the answer up. An intro sentence, numbering and bold markers do not get in the way.",
-      "privacy": "Your material stays in your own chat. Only the finished answer is pasted here."
-    },
     "next": "Next: paste the answer",
     "variantLabel": "Prompt shape",
     "variants": {
       "text": "Text",
       "json": "JSON"
     },
-    "variantHint": {
-      "text": "The usual choice. Cards come back as TERM and MEANING lines.",
-      "json": "If your model keeps breaking the text format, ask for the same thing as JSON. Pasting accepts either."
-    },
     "text": "Make flashcards out of the study material below.\n\nFormat - every card on exactly two lines, one blank line between cards:\n\nTERM: <the term or name>\nMEANING: <one sentence of explanation>\n\nRules:\n- Use only what is in the material. Do not invent anything.\n- Keep dates, numbers and names exactly as they appear in the material.\n- A term appears on one card only.\n- A meaning fits on one line and stays under 200 characters.\n- No heading, no introduction, no numbering, no summary. Start with the first card.\n- Skip the parts of the material that hold nothing worth memorising.\n\nStudy material:\n<paste your material here>",
-    "jsonText": "Make flashcards out of the study material below.\n\nAnswer with a JSON array only, with no explanation around it:\n\n[\n  { \"term\": \"<the term or name>\", \"meaning\": \"<one sentence of explanation>\" }\n]\n\nRules:\n- Use only what is in the material. Do not invent anything.\n- Keep dates, numbers and names exactly as they appear in the material.\n- A term appears on one card only.\n- \"meaning\" is one sentence, under 200 characters.\n- No other fields and no comments.\n- Skip the parts of the material that hold nothing worth memorising.\n\nStudy material:\n<paste your material here>"
+    "jsonText": "Make flashcards out of the study material below.\n\nAnswer with a JSON array only, with no explanation around it:\n\n[\n  { \"term\": \"<the term or name>\", \"meaning\": \"<one sentence of explanation>\" }\n]\n\nRules:\n- Use only what is in the material. Do not invent anything.\n- Keep dates, numbers and names exactly as they appear in the material.\n- A term appears on one card only.\n- \"meaning\" is one sentence, under 200 characters.\n- No other fields and no comments.\n- Skip the parts of the material that hold nothing worth memorising.\n\nStudy material:\n<paste your material here>",
+    "note": "Your material stays in your own chat — only the answer comes here."
   },
   "paste": {
     "title": "Paste the AI answer",
-    "lede": "Paste the whole answer exactly as it came back. You see the cards before anything is saved.",
     "label": "The AI answer",
     "placeholder": "TERM: Reformation\nMEANING: A 16th-century movement that split the western church.\n\nTERM: Martin Luther\nMEANING: A German monk who published 95 theses in 1517.",
     "read": "Read the cards",
@@ -102,7 +81,7 @@
     "problem": {
       "empty": "Paste an answer first.",
       "noCardsTitle": "No cards found",
-      "noCardsBody": "The answer should have TERM: and MEANING: lines (or MÕISTE: and TÄHENDUS:). Ask the model again with the prompt, or try the JSON variant in step one.",
+      "noCardsBody": "Ask the model again with the prompt, or try the JSON variant.",
       "nameRequired": "Give the deck a name."
     }
   },
@@ -121,7 +100,6 @@
   },
   "decks": {
     "title": "My decks",
-    "lede": "Pick a deck and start practising. You can look the cards over and fix them first.",
     "shuffle": "Shuffle the cards",
     "practise": "Practise",
     "edit": "Edit",
@@ -130,7 +108,7 @@
     "updated": "Changed {date}",
     "confirm": {
       "question": "Delete the deck “{name}”?",
-      "body": "The cards go with it. This cannot be undone.",
+      "body": "This cannot be undone.",
       "yes": "Delete the deck",
       "cancel": "Keep it",
       "deleting": "Deleting…"
@@ -152,32 +130,27 @@
       "missed": "Missed {count}",
       "left": "Left {count}"
     },
-    "keys": {
-      "reveal": "Space shows the meaning",
-      "rate": "Left arrow: did not know. Right arrow: knew it"
-    },
     "revealed": "The meaning is now shown",
     "done": {
       "title": "Round finished",
-      "score": "You knew {knew} cards out of {total}",
       "needWork_one": "{count} card still needs work",
       "needWork_other": "{count} cards still need work",
       "repeat_one": "Practise that {count} card again",
       "repeat_other": "Practise those {count} cards again",
       "perfectTitle": "All correct",
-      "perfectBody": "The whole round is known. There is nothing left to repeat.",
       "again": "Start the deck again",
-      "back": "Back to the decks"
+      "back": "Back to the decks",
+      "score_one": "You knew {knew} card out of {total}",
+      "score_other": "You knew {knew} cards out of {total}"
     },
     "empty": {
       "title": "This deck has no cards",
-      "body": "Add cards under deck editing, and practice can start.",
       "action": "Edit the deck"
-    }
+    },
+    "keyHint": "Space reveals, the arrows rate"
   },
   "editor": {
     "title": "Edit the deck",
-    "lede": "The AI does not always get it right. Fix a meaning, add a term it missed, throw out the cards that are no use.",
     "nameLabel": "Deck name",
     "termLabel": "Term",
     "meaningLabel": "Meaning",
@@ -207,7 +180,6 @@
   "auth": {
     "signIn": "Sign in",
     "title": "Sign in",
-    "lede": "Sign in with your account to save and practise decks.",
     "email": "Email",
     "password": "Password",
     "submit": "Sign in",

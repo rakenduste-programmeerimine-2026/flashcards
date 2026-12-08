@@ -51,7 +51,6 @@ export function SignInView({ next }: { next: string }) {
     <div className={styles.page}>
       <header className={styles.head}>
         <h1>{t("auth.title")}</h1>
-        <p className={styles.lede}>{t("auth.lede")}</p>
       </header>
 
       <form className={styles.form} onSubmit={submit} noValidate>

@@ -1,7 +1,6 @@
 {
   "app": {
-    "name": "Flashcards",
-    "tagline": "AI vastusest kaardipakk, mida saab kohe harjutada"
+    "name": "Flashcards"
   },
   "language": {
     "label": "Keel",
@@ -15,23 +14,19 @@
     "current": "praegune samm",
     "steps": {
       "prompt": {
-        "name": "Juhend",
-        "summary": "Kopeeri valmis juhend oma AI-vestlusse"
+        "name": "Juhend"
       },
       "paste": {
-        "name": "Kleebi",
-        "summary": "Kleebi vastus ja vaata kaardid enne salvestamist üle"
+        "name": "Kleebi"
       },
       "practise": {
-        "name": "Harjuta",
-        "summary": "Käi pakk läbi juhuslikus järjekorras"
+        "name": "Harjuta"
       }
     }
   },
   "empty": {
     "decks": {
       "title": "Ühtegi pakki veel ei ole",
-      "body": "Esimene pakk tekib siis, kui kleebid teises sammus AI vastuse. Käsitsi kaarte kirjutama ei pea.",
       "action": "Kleebi vastus"
     }
   },
@@ -39,50 +34,34 @@
     "loading": "Laadin…",
     "error": {
       "title": "See ei õnnestunud",
-      "body": "Server ei vastanud. Proovi uuesti — kleebitud tekst jääb alles.",
+      "body": "Kleebitud tekst jääb alles.",
       "retry": "Proovi uuesti"
     }
   },
   "card": {
     "term": "Mõiste",
     "meaning": "Tähendus",
-    "hidden": "Tähendus on peidetud, kuni selle ise avad",
     "count_one": "{count} kaart",
     "count_other": "{count} kaarti"
   },
   "prompt": {
-    "title": "Kopeeri see juhend oma AI-vestlusse",
-    "lede": "Juhend ütleb AI-le, millises vormis mõisted välja kirjutada. Kleebi see koos õppematerjaliga vestlusse ja too vastus teise sammu.",
+    "title": "Kopeeri see juhend",
     "blockLabel": "Juhend",
     "copy": "Kopeeri juhend",
     "copied": "Kopeeritud",
     "copyFailed": "Brauser ei lubanud kopeerida. Tekst on nüüd valitud — vajuta Ctrl+C või Cmd+C.",
-    "example": {
-      "label": "Vastus tuleb sellisel kujul",
-      "term": "Reformatsioon",
-      "meaning": "16. sajandi liikumine, mis lõhestas läänekiriku."
-    },
-    "notes": {
-      "material": "Kleebi oma õppematerjal juhendi lõppu, sinna kuhu on viidatud.",
-      "messy": "Vastust ei pea puhtaks tegema. Sissejuhatav lause, nummerdus ja paksus kirjas read ei sega.",
-      "privacy": "Materjal jääb sinu vestlusesse. Siia tuleb ainult valmis vastus."
-    },
     "next": "Edasi: kleebi vastus",
     "variantLabel": "Juhendi kuju",
     "variants": {
       "text": "Tekst",
       "json": "JSON"
     },
-    "variantHint": {
-      "text": "Tavaline valik. Kaardid tulevad ridadena MÕISTE ja TÄHENDUS.",
-      "json": "Kui mudel ei pea tekstivormist kinni, küsi sama asja JSON-ina. Kleepimine töötab mõlemaga."
-    },
     "text": "Koosta allolevast õppematerjalist mõistekaardid.\n\nVorming - iga kaart täpselt kahel real, kaartide vahel tühi rida:\n\nMÕISTE: <mõiste või nimi>\nTÄHENDUS: <seletus ühe lausega>\n\nReeglid:\n- Kasuta ainult materjalis olevat infot. Ära leiuta midagi juurde.\n- Jäta kuupäevad, arvud ja nimed täpselt nii, nagu need materjalis on.\n- Üks mõiste esineb ainult ühel kaardil.\n- Tähendus mahub ühele reale ja on kuni 200 tähemärki.\n- Ära lisa pealkirja, sissejuhatust, nummerdust ega kokkuvõtet. Alusta kohe esimesest kaardist.\n- Jäta vahele materjali osad, milles pole pähe õpitavat mõistet.\n\nÕppematerjal:\n<kleebi oma materjal siia>",
-    "jsonText": "Koosta allolevast õppematerjalist mõistekaardid.\n\nVasta ainult JSON-massiiviga, ilma selgituste ja saatesõnata:\n\n[\n  { \"moiste\": \"<mõiste või nimi>\", \"tahendus\": \"<seletus ühe lausega>\" }\n]\n\nReeglid:\n- Kasuta ainult materjalis olevat infot. Ära leiuta midagi juurde.\n- Jäta kuupäevad, arvud ja nimed täpselt nii, nagu need materjalis on.\n- Üks mõiste esineb ainult ühel kaardil.\n- \"tahendus\" on üks lause, kuni 200 tähemärki.\n- Ära lisa muid välju ega kommentaare.\n- Jäta vahele materjali osad, milles pole pähe õpitavat mõistet.\n\nÕppematerjal:\n<kleebi oma materjal siia>"
+    "jsonText": "Koosta allolevast õppematerjalist mõistekaardid.\n\nVasta ainult JSON-massiiviga, ilma selgituste ja saatesõnata:\n\n[\n  { \"moiste\": \"<mõiste või nimi>\", \"tahendus\": \"<seletus ühe lausega>\" }\n]\n\nReeglid:\n- Kasuta ainult materjalis olevat infot. Ära leiuta midagi juurde.\n- Jäta kuupäevad, arvud ja nimed täpselt nii, nagu need materjalis on.\n- Üks mõiste esineb ainult ühel kaardil.\n- \"tahendus\" on üks lause, kuni 200 tähemärki.\n- Ära lisa muid välju ega kommentaare.\n- Jäta vahele materjali osad, milles pole pähe õpitavat mõistet.\n\nÕppematerjal:\n<kleebi oma materjal siia>",
+    "note": "Materjal jääb sinu vestlusesse — siia tuleb ainult vastus."
   },
   "paste": {
     "title": "Kleebi AI vastus",
-    "lede": "Kleebi kogu vastus nii, nagu see vestluses on. Kaardid näed enne, kui midagi salvestatakse.",
     "label": "AI vastus",
     "placeholder": "MÕISTE: Reformatsioon\nTÄHENDUS: 16. sajandi usuliikumine, mis lõhestas läänekiriku.\n\nMÕISTE: Martin Luther\nTÄHENDUS: Saksa munk, kes avaldas 1517. aastal 95 teesi.",
     "read": "Loe kaardid välja",
@@ -102,7 +81,7 @@
     "problem": {
       "empty": "Kleebi esmalt vastus.",
       "noCardsTitle": "Ühtegi kaarti ei leidnud",
-      "noCardsBody": "Vastuses peaksid olema read MÕISTE: ja TÄHENDUS: (või TERM: ja MEANING:). Küsi mudelilt juhendi järgi uuesti või proovi esimeses sammus JSON-varianti.",
+      "noCardsBody": "Küsi mudelilt juhendi järgi uuesti või proovi JSON-varianti.",
       "nameRequired": "Anna pakile nimi."
     }
   },
@@ -121,7 +100,6 @@
   },
   "decks": {
     "title": "Minu kaardipakid",
-    "lede": "Vali pakk ja alusta harjutamist. Kaarte saab enne üle vaadata ja parandada.",
     "shuffle": "Sega kaardid",
     "practise": "Harjuta",
     "edit": "Muuda",
@@ -130,7 +108,7 @@
     "updated": "Muudetud {date}",
     "confirm": {
       "question": "Kustutada pakk „{name}“?",
-      "body": "Kaardid kustuvad koos pakiga. Seda ei saa tagasi võtta.",
+      "body": "Seda ei saa tagasi võtta.",
       "yes": "Kustuta pakk",
       "cancel": "Jäta alles",
       "deleting": "Kustutan…"
@@ -152,32 +130,27 @@
       "missed": "Ei teadnud {count}",
       "left": "Jäänud {count}"
     },
-    "keys": {
-      "reveal": "Tühik näitab tähendust",
-      "rate": "Vasak nool: ei teadnud. Parem nool: teadsin"
-    },
     "revealed": "Tähendus on nüüd näha",
     "done": {
       "title": "Ring läbi",
-      "score": "Teadsid {knew} kaarti {total}-st",
       "needWork_one": "{count} kaart vajab veel kordamist",
       "needWork_other": "{count} kaarti vajavad veel kordamist",
       "repeat_one": "Korda seda {count} kaarti",
       "repeat_other": "Korda neid {count} kaarti",
       "perfectTitle": "Kõik õigesti",
-      "perfectBody": "Terve ring sai selgeks. Rohkem korrata pole midagi.",
       "again": "Alusta pakk otsast",
-      "back": "Tagasi pakkide juurde"
+      "back": "Tagasi pakkide juurde",
+      "score_one": "Teadsid {knew} kaardi {total}-st",
+      "score_other": "Teadsid {knew} kaarti {total}-st"
     },
     "empty": {
       "title": "Selles pakis pole ühtegi kaarti",
-      "body": "Lisa kaardid paki muutmise all, siis saab harjutama hakata.",
       "action": "Muuda pakki"
-    }
+    },
+    "keyHint": "Tühik näitab, nooled hindavad"
   },
   "editor": {
     "title": "Muuda pakki",
-    "lede": "AI ei saa alati pihta. Paranda tähendus, lisa puuduv mõiste, viska kasutud kaardid välja.",
     "nameLabel": "Paki nimi",
     "termLabel": "Mõiste",
     "meaningLabel": "Tähendus",
@@ -207,7 +180,6 @@
   "auth": {
     "signIn": "Logi sisse",
     "title": "Logi sisse",
-    "lede": "Pakkide salvestamiseks ja harjutamiseks logi sisse oma kontoga.",
     "email": "E-post",
     "password": "Parool",
     "submit": "Logi sisse",

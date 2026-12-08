@@ -224,7 +224,6 @@ export function EditorView({ deckId }: { deckId: string }) {
             }}
           />
         </div>
-        <p className={styles.lede}>{t("editor.lede")}</p>
       </header>
 
       <ol className={styles.cards}>

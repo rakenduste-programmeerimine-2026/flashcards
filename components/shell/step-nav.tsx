@@ -11,7 +11,6 @@ type Step = {
   /** Matches this step when the path starts with one of these. */
   owns: string[];
   name: MessageKey;
-  summary: MessageKey;
 };
 
 /** The journey is prompt → paste → practise, and the order never changes. */
@@ -20,19 +19,16 @@ const STEPS: Step[] = [
     href: "/",
     owns: ["/"],
     name: "nav.steps.prompt.name",
-    summary: "nav.steps.prompt.summary",
   },
   {
     href: "/paste",
     owns: ["/paste"],
     name: "nav.steps.paste.name",
-    summary: "nav.steps.paste.summary",
   },
   {
     href: "/decks",
     owns: ["/decks"],
     name: "nav.steps.practise.name",
-    summary: "nav.steps.practise.summary",
   },
 ];
 
@@ -72,7 +68,6 @@ export function StepNav() {
                 data-state={
                   index < active ? "done" : isCurrent ? "current" : "ahead"
                 }
-                title={t(step.summary)}
               >
                 <span className={styles.dot} aria-hidden="true">
                   <span className="tabular">{index + 1}</span>

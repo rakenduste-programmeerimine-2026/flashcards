@@ -216,7 +216,6 @@ export function PracticeView({ deckId }: { deckId: string }) {
     return (
       <EmptyState
         title={t("practice.empty.title")}
-        body={t("practice.empty.body")}
         action={
           <ButtonLink href={`/decks/${deckId}/edit`} variant="primary">
             {t("practice.empty.action")}
@@ -237,14 +236,13 @@ export function PracticeView({ deckId }: { deckId: string }) {
         </h1>
 
         {/* knew + missed is always the size of the round, so the two numbers on
-            this screen cannot contradict each other. */}
+            this screen cannot contradict each other. `count` picks the singular:
+            it is the number the noun belongs to. */}
         <p className={styles.score}>
-          {t("practice.done.score", { knew, total })}
+          {t("practice.done.score", { knew, total, count: knew })}
         </p>
 
-        {perfect ? (
-          <p className={styles.score}>{t("practice.done.perfectBody")}</p>
-        ) : (
+        {perfect ? null : (
           <p className={`label ${styles.needWork}`}>
             {t("practice.done.needWork", { count: missed })}
           </p>
@@ -334,9 +332,7 @@ export function PracticeView({ deckId }: { deckId: string }) {
       </div>
 
       <div className={styles.aside}>
-        <p className="label">
-          {revealed ? t("practice.keys.rate") : t("practice.keys.reveal")}
-        </p>
+        <p className="label">{t("practice.keyHint")}</p>
         {total - index > 2 ? (
           <Button className={styles.reshuffle} onClick={reshuffleRest}>
             {t("practice.reshuffle")}

@@ -108,7 +108,6 @@ export function PasteView() {
       <header className={styles.head}>
         <p className="label">{t("nav.step", { step: 2 })}</p>
         <h1>{t("paste.title")}</h1>
-        <p className={styles.lede}>{t("paste.lede")}</p>
       </header>
 
       <div className={styles.field}>
