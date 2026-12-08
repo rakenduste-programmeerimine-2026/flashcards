@@ -2,10 +2,17 @@ import type { Metadata } from "next";
 import practice from "@/app/decks/[id]/practice/practice.module.css";
 import styles from "./specimen.module.css";
 
+/*
+ * Kept on the deployed app rather than gated behind NODE_ENV, because checking a
+ * token change on a real phone is the thing this page is most useful for, and that
+ * needs a URL. It is not indexed and it says what it is at the top, so nobody
+ * arrives here and mistakes it for part of the product. See docs/DESIGN.md.
+ */
 export const metadata: Metadata = {
   title: "Design tokens",
   description:
     "Living reference for the colour tokens, type scale and components of the flashcards app.",
+  robots: { index: false, follow: false },
 };
 
 const SWATCHES = [
@@ -37,6 +44,9 @@ export default function DesignPage() {
     <main className={styles.page}>
       <header className={styles.head}>
         <h1>One system, two themes</h1>
+        <p className={styles.notProduct}>
+          A reference for whoever is building this, not a page in the product.
+        </p>
         <p className={styles.lede}>
           Every colour, size and radius in the app comes from{" "}
           <code>app/tokens.css</code>. This page is the reference: switch your

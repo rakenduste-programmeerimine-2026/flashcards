@@ -3,6 +3,13 @@
 The whole visual system is in `app/tokens.css`. `/design` renders it as a living reference, so
 you can check a change in both themes without clicking through the product.
 
+`/design` ships with the deployed app on purpose ([#98](../../../issues/98)): checking a token
+change on a real phone needs a real URL, and gating it behind `NODE_ENV` would take that away.
+It carries `robots: { index: false, follow: false }` and says at the top that it is not part of
+the product, so nobody arrives there by accident and mistakes it for one. It is also not a
+copy of the product — it imports the real card styles, because the last two versions of this
+page drifted away from what shipped.
+
 ## What the design has to do
 
 A student opens this app with a wall of pasted text and a test tomorrow. The interface should be
