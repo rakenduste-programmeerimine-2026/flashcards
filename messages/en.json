@@ -181,7 +181,8 @@
     "decks": "My decks",
     "practice": "Practice",
     "edit": "Editing the deck",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "signUp": "Create an account"
   },
   "auth": {
     "signIn": "Sign in",
@@ -192,6 +193,15 @@
     "signingIn": "Signing in…",
     "signOut": "Sign out",
     "missing": "Enter your email and password.",
-    "pasteSignIn": "Sign in and save"
+    "pasteSignIn": "Sign in and save",
+    "signUpTitle": "Create an account",
+    "signUpSubmit": "Create account",
+    "signingUp": "Creating account…",
+    "toSignUp": "Create an account",
+    "toSignIn": "I have an account",
+    "checkEmail": "Check your email",
+    "confirmed": "Confirmed? Sign in",
+    "weakPassword": "Choose a longer password.",
+    "badEmail": "Check the email address."
   }
 }

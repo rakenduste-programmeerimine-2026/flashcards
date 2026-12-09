@@ -1,30 +1,23 @@
 import { NextResponse } from "next/server";
+import { parseCredentials } from "@/lib/auth/credentials";
 import { authError, isAuthUnavailable } from "@/lib/auth/errors";
 import { safeNext } from "@/lib/auth/safe-next";
 import { createClient } from "@/lib/supabase/server";
 
 export async function POST(request: Request) {
   const body: unknown = await request.json().catch(() => null);
-  const { email, password, next } = (body ?? {}) as Record<string, unknown>;
-
-  if (
-    typeof email !== "string" ||
-    typeof password !== "string" ||
-    !email.trim() ||
-    !password
-  ) {
+  const credentials = parseCredentials(body);
+  if (!credentials) {
     return authError("invalid_input");
   }
+  const { next } = body as Record<string, unknown>;
 
   const supabase = await createClient();
   if (!supabase) {
     return authError("auth_unavailable");
   }
 
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email: email.trim(),
-    password,
-  });
+  const { data, error } = await supabase.auth.signInWithPassword(credentials);
 
   if (error) {
     if (error.status === 429) {
