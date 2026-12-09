@@ -181,7 +181,8 @@
     "decks": "Minu pakid",
     "practice": "Harjutamine",
     "edit": "Paki muutmine",
-    "signIn": "Sisselogimine"
+    "signIn": "Sisselogimine",
+    "signUp": "Konto loomine"
   },
   "auth": {
     "signIn": "Logi sisse",
@@ -192,6 +193,15 @@
     "signingIn": "Login sisse…",
     "signOut": "Logi välja",
     "missing": "Sisesta e-post ja parool.",
-    "pasteSignIn": "Logi sisse ja salvesta"
+    "pasteSignIn": "Logi sisse ja salvesta",
+    "signUpTitle": "Loo konto",
+    "signUpSubmit": "Loo konto",
+    "signingUp": "Loon kontot…",
+    "toSignUp": "Loo konto",
+    "toSignIn": "Mul on konto",
+    "checkEmail": "Vaata postkasti",
+    "confirmed": "Kinnitasid? Logi sisse",
+    "weakPassword": "Vali pikem parool.",
+    "badEmail": "Kontrolli e-posti aadressi."
   }
 }

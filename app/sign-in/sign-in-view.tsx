@@ -1,18 +1,16 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { signIn } from "@/lib/api/auth";
 import { apiErrorText } from "@/lib/api/errors";
 import { useT } from "@/lib/i18n";
 import styles from "./sign-in.module.css";
+import { authHref } from "./sign-up-request";
 
-/**
- * Email and password only. There is no sign-up here on purpose: accounts are made in
- * Supabase for the user test, so a form that creates them would be a second way in
- * that nobody has checked.
- */
+/** Email and password only. New students cross to the sign-up form, keeping `next`. */
 export function SignInView({ next }: { next: string }) {
   const t = useT();
   const router = useRouter();
@@ -103,6 +101,10 @@ export function SignInView({ next }: { next: string }) {
           </Button>
         </div>
       </form>
+
+      <p className={styles.switch}>
+        <Link href={authHref("sign-up", next)}>{t("auth.toSignUp")}</Link>
+      </p>
     </div>
   );
 }
