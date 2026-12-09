@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 
 const STATUS_BY_CODE = {
   invalid_input: 400,
+  weak_password: 400,
   invalid_credentials: 401,
   unauthorized: 401,
   rate_limited: 429,
