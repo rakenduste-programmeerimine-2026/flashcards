@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { signInHref, signOut } from "@/lib/api/auth";
 import type { CurrentUser } from "@/lib/auth/current-user";
 import { useT } from "@/lib/i18n";
@@ -18,7 +18,6 @@ import styles from "./shell.module.css";
  */
 export function AccountControl({ user }: { user: CurrentUser | null }) {
   const t = useT();
-  const router = useRouter();
   const pathname = usePathname();
   const [pending, setPending] = useState(false);
 
@@ -26,10 +25,9 @@ export function AccountControl({ user }: { user: CurrentUser | null }) {
     setPending(true);
     try {
       await signOut();
-      router.push("/");
-      // The header is rendered on the server, so it only changes once the page
-      // has been asked for again with the session cookie gone.
-      router.refresh();
+      // A full page load, so neither the server-rendered header nor the client
+      // router's cache keeps anything from the session that just ended.
+      window.location.assign("/");
     } finally {
       setPending(false);
     }
