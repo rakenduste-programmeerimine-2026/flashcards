@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { signIn } from "@/lib/api/auth";
 import { apiErrorText } from "@/lib/api/errors";
@@ -15,7 +14,6 @@ import styles from "./sign-in.module.css";
  */
 export function SignInView({ next }: { next: string }) {
   const t = useT();
-  const router = useRouter();
   const emailId = useId();
   const passwordId = useId();
 
@@ -37,9 +35,10 @@ export function SignInView({ next }: { next: string }) {
 
     try {
       const result = await signIn({ email: email.trim(), password, next });
-      // refresh() first, so the server components on the next page see the new cookie.
-      router.refresh();
-      router.replace(result.next);
+      // A full page load, not router.replace(): the client router may still hold the
+      // redirect it got for this page while signed out, and would send us straight
+      // back here with the button stuck on "signing in".
+      window.location.replace(result.next);
     } catch (caught) {
       setError(apiErrorText(t, caught));
       setPassword("");
